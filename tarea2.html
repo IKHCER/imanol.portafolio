@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lenguajes de Programación y Diseño – Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Raleway:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --dark:   #0d0d0d;
+      --dark2:  #1a1a1a;
+      --dark3:  #252525;
+      --gold:   #b8860b;
+      --gold2:  #d4a017;
+      --gold3:  #f0c040;
+      --accent: #ffd700;
+      --cream:  #f5f0e8;
+      --white:  #ffffff;
+    }
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--cream);
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 28px;
+      background: rgba(13,13,13,.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,215,0,.15);
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 50px;
+      border: 1.5px solid var(--gold);
+      background: transparent;
+      color: var(--accent);
+      font-family: 'Raleway', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .btn-back:hover { background: var(--gold); color: #fff; transform: translateX(-3px); }
+    .btn-back svg { width: 14px; height: 14px; fill: currentColor; }
+    .topbar-label { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+
+    /* ── COVER ── */
+    .cover {
+      margin-top: 56px;
+      background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #2a1e00 100%);
+      padding: 60px 24px 50px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,215,0,.08) 0%, transparent 70%);
+      top: -150px; left: 50%;
+      transform: translateX(-50%);
+    }
+    .cover-banner {
+      max-width: 700px;
+      margin: 0 auto 32px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 50px rgba(0,0,0,.5);
+      border: 1px solid rgba(255,215,0,.2);
+    }
+    .cover-banner img { width: 100%; display: block; }
+    .cover-eyebrow {
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold2); margin-bottom: 12px;
+    }
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+    }
+    .cover-title em { font-style: italic; color: var(--accent); }
+    .cover-sub {
+      margin-top: 14px;
+      font-size: .95rem;
+      color: rgba(255,255,255,.5);
+      max-width: 560px;
+      margin-left: auto; margin-right: auto;
+      line-height: 1.65;
+    }
+    .cover-divider {
+      width: 50px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 24px auto;
+    }
+
+    /* category pills */
+    .cat-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-top: 20px;
+    }
+    .cat-pill {
+      padding: 7px 18px;
+      border-radius: 50px;
+      border: 1.5px solid var(--gold);
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(184,134,11,.1);
+    }
+
+    /* ── MAIN CONTENT ── */
+    .content-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    /* section title */
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(184,134,11,.25);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sec-title span.icon {
+      width: 36px; height: 36px;
+      background: var(--dark);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      border: 1.5px solid var(--gold);
+    }
+    .sec-desc {
+      font-size: .9rem; color: #666;
+      margin-bottom: 32px; line-height: 1.6;
+    }
+    .sec-spacer { margin-top: 56px; }
+
+    /* ── LANGUAGE CARD ── */
+    .lang-card {
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+      overflow: hidden;
+      margin-bottom: 32px;
+      border: 1px solid rgba(0,0,0,.06);
+      transition: box-shadow .25s;
+    }
+    .lang-card:hover { box-shadow: 0 10px 40px rgba(184,134,11,.14); }
+
+    .lang-header {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0;
+      align-items: stretch;
+    }
+    .lang-color-bar {
+      width: 6px;
+      border-radius: 0;
+    }
+    .lang-header-content {
+      padding: 22px 24px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .lang-logo {
+      width: 52px; height: 52px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(0,0,0,.07);
+      background: #f8f8f8;
+    }
+    .lang-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--dark);
+    }
+    .lang-info p {
+      font-size: .8rem; color: #777;
+      line-height: 1.5; margin-top: 2px;
+    }
+    .lang-badge {
+      margin-left: auto;
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: .65rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+
+    .lang-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .lang-desc {
+      padding: 22px 24px;
+      font-size: .88rem; color: #444; line-height: 1.75;
+      border-right: 1px solid rgba(0,0,0,.06);
+    }
+    .lang-desc ul {
+      list-style: none;
+      margin-top: 10px;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .lang-desc ul li::before {
+      content: '◆ ';
+      color: var(--gold);
+      font-size: .6rem;
+    }
+    .lang-code {
+      padding: 20px 22px;
+      background: #141414;
+    }
+    .lang-code .code-label {
+      font-size: .62rem; font-weight: 700;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+    }
+    .lang-code pre {
+      font-family: 'Fira Code', monospace;
+      font-size: .76rem;
+      line-height: 1.7;
+      color: #e8e8e8;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    /* syntax colors */
+    .kw  { color: #ffd700; }   /* keyword */
+    .fn  { color: #79c0ff; }   /* function */
+    .st  { color: #a5d6ff; }   /* string */
+    .cm  { color: #6a6a6a; }   /* comment */
+    .nu  { color: #ff9d9d; }   /* number */
+    .tg  { color: #ff7b72; }   /* tag */
+    .at  { color: #ffa657; }   /* attribute */
+    .vl  { color: #a5d6ff; }   /* value */
+    .se  { color: #d2a8ff; }   /* selector */
+    .pr  { color: #79c0ff; }   /* property */
+
+    @media (max-width: 640px) {
+      .lang-body { grid-template-columns: 1fr; }
+      .lang-desc { border-right: none; border-bottom: 1px solid rgba(0,0,0,.06); }
+      .lang-header-content { flex-wrap: wrap; }
+      .lang-badge { margin-left: 0; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 28px 20px;
+      font-size: .82rem; line-height: 1.9;
+    }
+    footer strong { color: var(--gold3); }
+    footer .footer-divider { width: 40px; height: 1px; background: var(--gold); margin: 8px auto; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="topbar">
+    <a href="index.html" onclick="history.back(); return false;" class="btn-back">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      Regresar
+    </a>
+    <span class="topbar-label">Portafolio · Cultura Digital 2</span>
+  </nav>
+
+  <!-- COVER -->
+  <div class="cover">
+    <p class="cover-eyebrow">Cultura Digital 2 · Unidad Temática</p>
+    <h1 class="cover-title">Lenguajes de<br/><em>Programación y Diseño</em></h1>
+    <div class="cover-divider"></div>
+    <p class="cover-sub">Panorama de los principales lenguajes utilizados en desarrollo web, de escritorio y maquetación, con ejemplos de sintaxis y sus aplicaciones en la industria actual.</p>
+    <div class="cover-banner">
+      <img src="data:image/png;base64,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" alt="Lenguajes de programación"/>
+    </div>
+    <div class="cat-pills">
+      <span class="cat-pill">🌐 Desarrollo Web</span>
+      <span class="cat-pill">🖥 Escritorio</span>
+      <span class="cat-pill">🎨 Diseño y Maquetación</span>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-wrap">
+
+    <!-- ══ WEB ══ -->
+    <div class="sec-spacer" style="margin-top:0"></div>
+    <h2 class="sec-title"><span class="icon">🌐</span> Desarrollo Web</h2>
+    <p class="sec-desc">Lenguajes fundamentales para crear sitios y aplicaciones accesibles desde un navegador.</p>
+
+    <!-- HTML -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-color-bar" style="background:#e44d26;"></div>
+        <div class="lang-header-content">
+          <div class="lang-logo" style="background:#fff3ef;">
+            <svg viewBox="0 0 32 32" width="32" height="32"><path d="M4 0l2.4 27 9.6 2.7 9.6-2.7L28 0z" fill="#e44d26"/><path d="M16 27.4l7.8-2.2 2-22.6H16z" fill="#f16529"/><path d="M16 12.5H11.4l-.3-3.5H16V5.5H7.3l.8 9H16zm0 9.3l-.1.02-4-1.08-.26-2.9H8.1l.5 5.6 7.4 2.06z" fill="#ebebeb"/><path d="M16 12.5v3.5h4.2l-.4 4.5-3.8 1.03v3.65l7.4-2.06.05-.6.86-9.4.08-1H16z" fill="#fff"/></svg>
+          </div>
+          <div class="lang-info">
+            <h3>HTML5</h3>
+            <p>HyperText Markup Language · Estructura base de toda página web</p>
+          </div>
+          <span class="lang-badge" style="color:#e44d26; border-color:#e44d26;">Web · Estructura</span>
+        </div>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>HTML es el lenguaje de marcado estándar para crear páginas web. Define la estructura y el significado semántico del contenido.</p>
+          <ul>
+            <li>Versión actual: HTML5 (desde 2014)</li>
+            <li>Creado por Tim Berners-Lee en 1991</li>
+            <li>Mantenido por el W3C y WHATWG</li>
+            <li>Compatible con todos los navegadores</li>
+            <li>Base indispensable de cualquier sitio web</li>
+          </ul>
+        </div>
+        <div class="lang-code">
+          <div class="code-label">Ejemplo de sintaxis</div>
+          <pre><span class="cm">&lt;!-- Estructura básica HTML5 --&gt;</span>
+<span class="tg">&lt;!DOCTYPE html&gt;</span>
+<span class="tg">&lt;html</span> <span class="at">lang=</span><span class="st">"es"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;head&gt;</span>
+    <span class="tg">&lt;title&gt;</span>Mi Página<span class="tg">&lt;/title&gt;</span>
+  <span class="tg">&lt;/head&gt;</span>
+  <span class="tg">&lt;body&gt;</span>
+    <span class="tg">&lt;h1&gt;</span>Hola Mundo<span class="tg">&lt;/h1&gt;</span>
+    <span class="tg">&lt;p&gt;</span>Primer párrafo web.<span class="tg">&lt;/p&gt;</span>
+  <span class="tg">&lt;/body&gt;</span>
+<span class="tg">&lt;/html&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSS -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-color-bar" style="background:#264de4;"></div>
+        <div class="lang-header-content">
+          <div class="lang-logo" style="background:#eef0ff;">
+            <svg viewBox="0 0 32 32" width="32" height="32"><path d="M4 0l2.4 27 9.6 2.7 9.6-2.7L28 0z" fill="#264de4"/><path d="M16 27.4l7.8-2.2 2-22.6H16z" fill="#2965f1"/><path d="M16 12.5H10.9l.3 3.5H16V12.5zm-5.5-7H16V2h-8l.8 9H16V7.5z" fill="#ebebeb"/><path d="M16 21.8l-.1.02-4-1.08-.26-2.9H8.1l.5 5.6 7.4 2.06V21.8zm0-9.3v3.5h4.2l-.4 4.5-3.8 1.03v3.65l7.4-2.06.05-.6.86-9.4.08-1H16zm0-5h7.3L23.1 2H16v3.5z" fill="#fff"/></svg>
+          </div>
+          <div class="lang-info">
+            <h3>CSS3</h3>
+            <p>Cascading Style Sheets · Estilos y presentación visual</p>
+          </div>
+          <span class="lang-badge" style="color:#264de4; border-color:#264de4;">Web · Estilos</span>
+        </div>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>CSS controla la presentación visual de los elementos HTML: colores, tipografía, espaciado, animaciones y diseño responsivo.</p>
+          <ul>
+            <li>CSS3 incluye animaciones, Flexbox y Grid</li>
+            <li>Creado por Håkon Wium Lie en 1994</li>
+            <li>Permite diseño responsivo para móviles</li>
+            <li>Variables CSS (Custom Properties)</li>
+            <li>Preprocesadores: SASS, LESS</li>
+          </ul>
+        </div>
+        <div class="lang-code">
+          <div class="code-label">Ejemplo de sintaxis</div>
+          <pre><span class="cm">/* Variables y estilos modernos */</span>
+<span class="se">:root</span> {
+  <span class="pr">--color-gold:</span> <span class="vl">#ffd700</span>;
+}
+
+<span class="se">.tarjeta</span> {
+  <span class="pr">background:</span> <span class="fn">var</span>(<span class="vl">--color-gold</span>);
+  <span class="pr">border-radius:</span> <span class="nu">12px</span>;
+  <span class="pr">padding:</span> <span class="nu">20px</span>;
+  <span class="pr">display:</span> <span class="kw">flex</span>;
+  <span class="pr">transition:</span> <span class="vl">all .3s ease</span>;
+}
+
+<span class="se">.tarjeta:hover</span> {
+  <span class="pr">transform:</span> <span class="fn">translateY</span>(<span class="nu">-6px</span>);
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-color-bar" style="background:#f7df1e;"></div>
+        <div class="lang-header-content">
+          <div class="lang-logo" style="background:#fffde7;">
+            <svg viewBox="0 0 32 32" width="32" height="32"><path d="M0 0h32v32H0z" fill="#f7df1e"/><path d="M20.3 24c.4.7.9 1.2 1.8 1.2.8 0 1.3-.4 1.3-1 0-.7-.5-.9-1.4-1.3l-.5-.2c-1.4-.6-2.3-1.4-2.3-3 0-1.5 1.1-2.6 2.9-2.6 1.3 0 2.2.4 2.8 1.6l-1.5 1c-.3-.6-.7-.8-1.3-.8-.6 0-1 .4-1 .8 0 .6.4.8 1.3 1.2l.5.2c1.6.7 2.5 1.5 2.5 3.1 0 1.8-1.4 2.8-3.3 2.8-1.8 0-3-1-3.6-2.2L20.3 24zM12.5 24.2c.3.5.6.9 1.2.9.6 0 1-.2 1-1.1v-6.5H17V24c0 2.1-1.2 3-3 3-1.6 0-2.5-.8-3-1.9l1.5-1z" fill="#323330"/></svg>
+          </div>
+          <div class="lang-info">
+            <h3>JavaScript</h3>
+            <p>Lenguaje de programación de la web · Interactividad y lógica</p>
+          </div>
+          <span class="lang-badge" style="color:#b8860b; border-color:#b8860b;">Web · Lógica</span>
+        </div>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>JavaScript es el único lenguaje de programación nativo del navegador. Permite crear interactividad, manipular el DOM y conectarse con APIs.</p>
+          <ul>
+            <li>Creado por Brendan Eich en 1995 (10 días)</li>
+            <li>Estándar ECMAScript (ES6+)</li>
+            <li>También en backend con Node.js</li>
+            <li>Frameworks: React, Vue, Angular</li>
+            <li>El lenguaje más usado del mundo (2024)</li>
+          </ul>
+        </div>
+        <div class="lang-code">
+          <div class="code-label">Ejemplo de sintaxis</div>
+          <pre><span class="cm">// Función moderna con arrow function</span>
+<span class="kw">const</span> saludar = (<span class="fn">nombre</span>) <span class="kw">=&gt;</span> {
+  <span class="kw">const</span> hora = <span class="kw">new</span> <span class="fn">Date</span>().getHours();
+  <span class="kw">let</span> saludo = hora &lt; <span class="nu">12</span>
+    ? <span class="st">"Buenos días"</span>
+    : <span class="st">"Buenas tardes"</span>;
+  <span class="kw">return</span> <span class="st">`${saludo}, ${nombre}!`</span>;
+};
+
+console.<span class="fn">log</span>(saludar(<span class="st">"Ervin"</span>));
+<span class="cm">// → "Buenas tardes, Ervin!"</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHP -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-color-bar" style="background:#8892bf;"></div>
+        <div class="lang-header-content">
+          <div class="lang-logo" style="background:#f0f2ff;">
+            <svg viewBox="0 0 32 32" width="32" height="32"><ellipse cx="16" cy="16" rx="15" ry="8" fill="#8892bf"/><text x="8" y="20" font-family="Arial" font-weight="bold" font-size="10" fill="white">PHP</text></svg>
+          </div>
+          <div class="lang-info">
+            <h3>PHP</h3>
+            <p>Hypertext Preprocessor · Backend web del lado del servidor</p>
+          </div>
+          <span class="lang-badge" style="color:#8892bf; border-color:#8892bf;">Web · Backend</span>
+        </div>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>PHP es un lenguaje de servidor ampliamente utilizado para crear sitios web dinámicos. Potencia WordPress, Facebook original y Wikipedia.</p>
+          <ul>
+            <li>Creado por Rasmus Lerdorf en 1994</li>
+            <li>Versión actual: PHP 8.3</li>
+            <li>Embebido directamente en HTML</li>
+            <li>Conexión a bases de datos MySQL</li>
+            <li>Frameworks: Laravel, Symfony, CodeIgniter</li>
+          </ul>
+        </div>
+        <div class="lang-code">
+          <div class="code-label">Ejemplo de sintaxis</div>
+          <pre><span class="cm">&lt;?php // Código PHP del servidor</span>
+<span class="kw">$nombre</span> = <span class="st">"Ervin"</span>;
+<span class="kw">$materias</span> = [<span class="st">"IA"</span>, <span class="st">"Web"</span>, <span class="st">"Diseño"</span>];
+
+<span class="kw">foreach</span> (<span class="kw">$materias</span> <span class="kw">as</span> <span class="kw">$m</span>) {
+  <span class="kw">echo</span> <span class="st">"&lt;li&gt;$m&lt;/li&gt;"</span>;
+}
+
+<span class="kw">function</span> <span class="fn">bienvenida</span>(<span class="kw">$n</span>) {
+  <span class="kw">return</span> <span class="st">"Bienvenido, $n!"</span>;
+}
+<span class="kw">echo</span> <span class="fn">bienvenida</span>(<span class="kw">$nombre</span>);
+<span class="cm">?&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ESCRITORIO ══ -->
+    <div class="sec-spacer"></div>
+    <h2 class="sec-title"><span class="icon">🖥</span> Desarrollo de Escritorio</h2>
+    <p class="sec-desc">Lenguajes para crear aplicaciones que se ejecutan directamente en el sistema operativo.</p>
+
+    <!-- Python -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-color-bar" style="background:#3776ab;"></div>
+        <div class="lang-header-content">
+          <div class="lang-logo" style="background:#eef6ff;">
+            <svg viewBox="0 0 32 32" width="32" height="32"><path d="M16 2c-3.5 0-6.3.7-6.3 3.2V8h12.6V9H7.5C4.9 9 2.5 10.6 2.5 16c0 5.5 2.4 7 5 7H9v-3.3c0-2.9 2.3-5.2 7-5.2h6.3c2.4 0 4.7-2 4.7-4.5V5.2C27 2.7 24.8 2 22 2h-6zM13 4.5c.8 0 1.5.7 1.5 1.5S13.8 7.5 13 7.5 11.5 6.8 11.5 6 12.2 4.5 13 4.5z" fill="#3776ab"/><path d="M16 30c3.5 0 6.3-.7 6.3-3.2V24H9.7v-1h14.8c2.6 0 5-1.6 5-7 0-5.5-2.4-7-5-7H23v3.3c0 2.9-2.3 5.2-7 5.2H9.7c-2.4 0-4.7 2-4.7 4.5v6.8C5 29.3 7.2 30 10 30h6zm3-2.5c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5z" fill="#ffd43b"/></svg>
+          </div>
+          <div class="lang-info">
+            <h3>Python</h3>
+            <p>Lenguaje multiparadigma · IA, datos y escritorio</p>
+          </div>
+          <span class="lang-badge" style="color:#3776ab; border-color:#3776ab;">Escritorio · IA · Web</span>
+        </div>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>Python es el lenguaje más popular en ciencia de datos e inteligencia artificial. También se usa para desarrollo web (Django, Flask) y scripts de automatización.</p>
+          <ul>
+            <li>Creado por Guido van Rossum en 1991</li>
+            <li>Sintaxis limpia y legible</li>
+            <li>Bibliotecas: NumPy, Pandas, TensorFlow</li>
+            <li>Ideal para Machine Learning y IA</li>
+            <li>GUI: Tkinter, PyQt, wxPython</li>
+          </ul>
+        </div>
+        <div class="lang-code">
+          <div class="code-label">Ejemplo de sintaxis</div>
+          <pre><span class="cm"># Clase y método en Python</span>
+<span class="kw">class</span> <span class="fn">Estudiante</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, nombre):
+        self.nombre = nombre
+        self.materias = []
+
+    <span class="kw">def</span> <span class="fn">agregar</span>(self, materia):
+        self.materias.<span class="fn">append</span>(materia)
+        <span class="kw">print</span>(<span class="st">f"✓ {materia} agregada"</span>)
+
+e = <span class="fn">Estudiante</span>(<span class="st">"Ervin"</span>)
+e.<span class="fn">agregar</span>(<span class="st">"Inteligencia Artificial"</span>)</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Java -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-color-bar" style="background:#f89820;"></div>
+        <div class="lang-header-content">
+          <div class="lang-logo" style="background:#fff8ee;">
+            <svg viewBox="0 0 32 32" width="32" height="32"><path d="M12.5 23.5s-1.2.7.85.93c2.5.28 3.77.24 6.52-.27 0 0 .72.45 1.73.84-6.15 2.63-13.92-.15-9.1-1.5zM11.8 20.3s-1.35 1 .7 1.2c2.63.3 4.7.33 8.3-.45 0 0 .5.51 1.3.78-7.35 2.15-15.53.17-10.3-1.53z" fill="#5382a1"/><path d="M17.6 14c1.5 1.72-.4 3.26-.4 3.26s3.8-1.96 2.05-4.4c-1.63-2.28-2.88-3.42 3.9-7.33 0 0-10.65 2.66-5.55 8.47z" fill="#e76f00"/><path d="M24.7 25.8s.9.73-.98 1.3c-3.57 1.08-14.86 1.4-18 .04-1.13-.49.98-1.17 1.64-1.3.69-.15 1.08-.12 1.08-.12-1.24-.87-8.01 1.72-3.44 2.46 12.47 2.02 22.75-.9 19.7-2.38z" fill="#5382a1"/><path d="M13.1 17.1s-5.68 1.35-2.01 1.84c1.55.2 4.63.16 7.5-.08 2.35-.2 4.7-.62 4.7-.62s-.82.35-1.42.76c-5.72 1.5-16.77.8-13.6-.73 2.67-1.3 4.83-1.17 4.83-1.17zM22 22.1c5.82-3.02 3.13-5.93 1.25-5.54-.46.1-.67.18-.67.18s.17-.27.5-.38c3.73-1.3 6.6 3.86-1.2 5.9 0 0 .09-.08.12-.16z" fill="#5382a1"/><path d="M19.5 2s3.25 3.25-3.07 8.24c-5.07 4-1.16 6.28 0 8.88-2.95-2.66-5.12-5.01-3.67-7.2 2.14-3.2 8.07-4.76 6.74-9.92z" fill="#e76f00"/><path d="M14.1 29.8c5.58.36 14.15-.2 14.35-2.85 0 0-.39 1-4.62 1.8-4.77.9-10.66.79-14.14.22 0 0 .72.59 4.41.83z" fill="#5382a1"/></svg>
+          </div>
+          <div class="lang-info">
+            <h3>Java</h3>
+            <p>Write once, run anywhere · Apps empresariales y Android</p>
+          </div>
+          <span class="lang-badge" style="color:#f89820; border-color:#f89820;">Escritorio · Android</span>
+        </div>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>Java es un lenguaje orientado a objetos que corre en la JVM, permitiendo ejecutarse en cualquier sistema operativo. Domina el desarrollo Android y empresarial.</p>
+          <ul>
+            <li>Creado por James Gosling en Sun (1995)</li>
+            <li>Plataforma: JVM (Java Virtual Machine)</li>
+            <li>Fuertemente tipado y orientado a objetos</li>
+            <li>Usado en Android, banca y servidores</li>
+            <li>Frameworks: Spring, Hibernate, Maven</li>
+          </ul>
+        </div>
+        <div class="lang-code">
+          <div class="code-label">Ejemplo de sintaxis</div>
+          <pre><span class="cm">// Clase principal en Java</span>
+<span class="kw">public class</span> <span class="fn">HolaMundo</span> {
+
+  <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+    String nombre = <span class="st">"Ervin"</span>;
+    <span class="kw">int</span> anio = <span class="nu">2025</span>;
+
+    System.out.<span class="fn">println</span>(
+      <span class="st">"Hola "</span> + nombre +
+      <span class="st">", año: "</span> + anio
+    );
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- C# -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-color-bar" style="background:#239120;"></div>
+        <div class="lang-header-content">
+          <div class="lang-logo" style="background:#efffee;">
+            <svg viewBox="0 0 32 32" width="32" height="32"><path d="M16 2L3 9v14l13 7 13-7V9L16 2z" fill="#239120"/><text x="9" y="21" font-family="Arial" font-weight="bold" font-size="13" fill="white">C#</text></svg>
+          </div>
+          <div class="lang-info">
+            <h3>C#</h3>
+            <p>C Sharp · Ecosistema Microsoft, Unity y apps Windows</p>
+          </div>
+          <span class="lang-badge" style="color:#239120; border-color:#239120;">Escritorio · Juegos</span>
+        </div>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>C# (C Sharp) es el lenguaje principal de Microsoft. Usado en aplicaciones Windows, desarrollo de videojuegos con Unity y servicios en la nube con Azure.</p>
+          <ul>
+            <li>Creado por Anders Hejlsberg en Microsoft (2000)</li>
+            <li>Motor de juegos Unity lo usa como scripting</li>
+            <li>Framework .NET para Windows y Web (Blazor)</li>
+            <li>Fuertemente tipado y orientado a objetos</li>
+            <li>LINQ para consultas de datos integradas</li>
+          </ul>
+        </div>
+        <div class="lang-code">
+          <div class="code-label">Ejemplo de sintaxis</div>
+          <pre><span class="cm">// Script Unity / C# estándar</span>
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="fn">Programa</span> {
+  <span class="kw">static void</span> <span class="fn">Main</span>() {
+    <span class="kw">var</span> materias = <span class="kw">new</span>[] {
+      <span class="st">"IA"</span>, <span class="st">"Web"</span>, <span class="st">"Diseño"</span>
+    };
+    <span class="kw">foreach</span> (<span class="kw">var</span> m <span class="kw">in</span> materias)
+      Console.<span class="fn">WriteLine</span>(<span class="st">$"📚 {m}"</span>);
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DISEÑO ══ -->
+    <div class="sec-spacer"></div>
+    <h2 class="sec-title"><span class="icon">🎨</span> Diseño y Maquetación</h2>
+    <p class="sec-desc">Herramientas y lenguajes para crear interfaces visuales, documentos y experiencias de usuario.</p>
+
+    <!-- SASS -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-color-bar" style="background:#cc6699;"></div>
+        <div class="lang-header-content">
+          <div class="lang-logo" style="background:#fff0f8;">
+            <svg viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="14" fill="#cc6699"/><text x="7" y="21" font-family="Arial" font-weight="bold" font-size="11" fill="white">Sass</text></svg>
+          </div>
+          <div class="lang-info">
+            <h3>SASS / SCSS</h3>
+            <p>Syntactically Awesome Style Sheets · CSS con superpoderes</p>
+          </div>
+          <span class="lang-badge" style="color:#cc6699; border-color:#cc6699;">Diseño · CSS+</span>
+        </div>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>SASS extiende CSS con variables, anidamiento, mixins y funciones. Se compila a CSS estándar y hace el mantenimiento de estilos mucho más eficiente.</p>
+          <ul>
+            <li>Creado por Hampton Catlin en 2006</li>
+            <li>Dos sintaxis: SASS (indentado) y SCSS (llaves)</li>
+            <li>Variables, mixins, herencia y funciones</li>
+            <li>Anidamiento de selectores</li>
+            <li>Ideal para proyectos grandes de UI</li>
+          </ul>
+        </div>
+        <div class="lang-code">
+          <div class="code-label">Ejemplo de sintaxis SCSS</div>
+          <pre><span class="cm">// Variables y anidamiento SCSS</span>
+<span class="kw">$dorado:</span> <span class="vl">#ffd700</span>;
+<span class="kw">$radio:</span> <span class="nu">12px</span>;
+
+<span class="fn">@mixin</span> <span class="se">sombra</span>(<span class="kw">$color</span>) {
+  box-shadow: <span class="nu">0 8px 24px</span> <span class="fn">rgba</span>(<span class="kw">$color</span>, .3);
+}
+
+<span class="se">.card</span> {
+  border-radius: <span class="kw">$radio</span>;
+  <span class="fn">@include</span> <span class="se">sombra</span>(<span class="kw">$dorado</span>);
+
+  <span class="se">&amp;:hover</span> {
+    background: <span class="fn">lighten</span>(<span class="kw">$dorado</span>, <span class="nu">20%</span>);
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- SQL -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-color-bar" style="background:#00758f;"></div>
+        <div class="lang-header-content">
+          <div class="lang-logo" style="background:#e8f8fb;">
+            <svg viewBox="0 0 32 32" width="32" height="32"><ellipse cx="16" cy="9" rx="11" ry="5" fill="#00758f"/><path d="M5 9v5c0 2.76 4.92 5 11 5s11-2.24 11-5V9c0 2.76-4.92 5-11 5S5 11.76 5 9z" fill="#00758f"/><path d="M5 14v5c0 2.76 4.92 5 11 5s11-2.24 11-5v-5c0 2.76-4.92 5-11 5S5 16.76 5 14z" fill="#00758f" opacity=".8"/></svg>
+          </div>
+          <div class="lang-info">
+            <h3>SQL</h3>
+            <p>Structured Query Language · Gestión de bases de datos</p>
+          </div>
+          <span class="lang-badge" style="color:#00758f; border-color:#00758f;">Datos · BD</span>
+        </div>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>SQL es el lenguaje estándar para gestionar bases de datos relacionales. Permite crear, leer, actualizar y eliminar datos en sistemas como MySQL, PostgreSQL y SQLite.</p>
+          <ul>
+            <li>Creado por IBM en los años 70</li>
+            <li>Estándar ANSI/ISO desde 1987</li>
+            <li>Bases de datos: MySQL, PostgreSQL, SQLite</li>
+            <li>Operaciones CRUD (Create, Read, Update, Delete)</li>
+            <li>Joins, vistas, procedimientos almacenados</li>
+          </ul>
+        </div>
+        <div class="lang-code">
+          <div class="code-label">Ejemplo de sintaxis SQL</div>
+          <pre><span class="cm">-- Crear tabla y consultar datos</span>
+<span class="kw">CREATE TABLE</span> estudiantes (
+  id      <span class="fn">INT</span> <span class="kw">PRIMARY KEY</span>,
+  nombre  <span class="fn">VARCHAR</span>(<span class="nu">100</span>),
+  grado   <span class="fn">INT</span>
+);
+
+<span class="kw">INSERT INTO</span> estudiantes
+<span class="kw">VALUES</span> (<span class="nu">1</span>, <span class="st">'Ervin'</span>, <span class="nu">3</span>);
+
+<span class="kw">SELECT</span> nombre, grado
+<span class="kw">FROM</span> estudiantes
+<span class="kw">WHERE</span> grado = <span class="nu">3</span>
+<span class="kw">ORDER BY</span> nombre;</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- TypeScript -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-color-bar" style="background:#3178c6;"></div>
+        <div class="lang-header-content">
+          <div class="lang-logo" style="background:#eef4ff;">
+            <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="4" fill="#3178c6"/><text x="4" y="22" font-family="Arial" font-weight="bold" font-size="12" fill="white">TS</text></svg>
+          </div>
+          <div class="lang-info">
+            <h3>TypeScript</h3>
+            <p>JavaScript con tipos estáticos · Desarrollado por Microsoft</p>
+          </div>
+          <span class="lang-badge" style="color:#3178c6; border-color:#3178c6;">Web · JS+</span>
+        </div>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>TypeScript añade tipado estático opcional a JavaScript. Detecta errores en tiempo de desarrollo y mejora la escalabilidad de proyectos grandes.</p>
+          <ul>
+            <li>Creado por Microsoft, primera versión en 2012</li>
+            <li>Superset de JavaScript (todo JS es TS válido)</li>
+            <li>Tipos, interfaces, genéricos y enums</li>
+            <li>Usado por Angular, Next.js y muchos frameworks</li>
+            <li>Compila a JavaScript estándar</li>
+          </ul>
+        </div>
+        <div class="lang-code">
+          <div class="code-label">Ejemplo de sintaxis TypeScript</div>
+          <pre><span class="cm">// Tipos e interfaces en TypeScript</span>
+<span class="kw">interface</span> <span class="fn">Usuario</span> {
+  nombre: <span class="kw">string</span>;
+  edad:   <span class="kw">number</span>;
+  activo?: <span class="kw">boolean</span>;
+}
+
+<span class="kw">const</span> <span class="fn">saludar</span> = (u: <span class="fn">Usuario</span>): <span class="kw">string</span> => {
+  <span class="kw">return</span> <span class="st">`Hola ${u.nombre}, ${u.edad} años`</span>;
+};
+
+<span class="kw">const</span> alumno: <span class="fn">Usuario</span> = {
+  nombre: <span class="st">"Ervin"</span>, edad: <span class="nu">17</span>
+};
+console.<span class="fn">log</span>(<span class="fn">saludar</span>(alumno));</pre>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content-wrap -->
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>CBTIS 144</strong>
+    <div class="footer-divider"></div>
+    <span>Especialidad · Inteligencia Artificial</span><br/>
+    <span>Ervin Imanol Ruiz Gómez</span><br/>
+    <span style="font-size:.72rem; opacity:.45;">Cultura Digital 2 &copy; 2025</span>
+  </footer>
+
+</body>
+</html>

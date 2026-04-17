@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tim Berners-Lee – Padre del Internet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --dark:   #0d0d0d;
+      --dark2:  #1a1a1a;
+      --dark3:  #2a2a2a;
+      --gold:   #b8860b;
+      --gold2:  #d4a017;
+      --gold3:  #f0c040;
+      --accent: #ffd700;
+      --cream:  #f5f0e8;
+      --white:  #ffffff;
+    }
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--cream);
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 28px;
+      background: rgba(13,13,13,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,215,0,.15);
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 50px;
+      border: 1.5px solid var(--gold);
+      background: transparent;
+      color: var(--accent);
+      font-family: 'Raleway', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .btn-back:hover {
+      background: var(--gold);
+      color: #fff;
+      transform: translateX(-3px);
+    }
+    .btn-back svg { width: 14px; height: 14px; fill: currentColor; }
+    .topbar-label {
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+    }
+
+    /* ── HERO COVER ── */
+    .cover {
+      margin-top: 56px;
+      min-height: 480px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-left {
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 50px 60px 60px;
+      position: relative;
+      z-index: 2;
+    }
+    .cover-left::after {
+      content: '';
+      position: absolute;
+      top: 0; right: -60px;
+      width: 120px; height: 100%;
+      background: var(--dark);
+      clip-path: polygon(0 0, 0% 100%, 100% 100%);
+      z-index: 1;
+    }
+    .cover-eyebrow {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold2);
+      margin-bottom: 18px;
+    }
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+    }
+    .cover-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .cover-subtitle {
+      margin-top: 16px;
+      font-size: .95rem;
+      color: rgba(255,255,255,.55);
+      letter-spacing: .04em;
+      line-height: 1.6;
+    }
+    .cover-meta {
+      display: flex;
+      gap: 24px;
+      margin-top: 30px;
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .meta-item span:first-child {
+      font-size: .65rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .meta-item span:last-child {
+      font-size: .88rem;
+      color: rgba(255,255,255,.75);
+      font-weight: 600;
+    }
+    .cover-divider {
+      width: 48px; height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin: 24px 0;
+    }
+
+    /* photo side */
+    .cover-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: sepia(.25) contrast(1.05);
+    }
+    .cover-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--dark) 0%, transparent 30%);
+      z-index: 1;
+    }
+    .cover-right::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(to top, var(--dark) 0%, transparent 100%);
+      z-index: 1;
+    }
+
+    /* ── ARTICLE ── */
+    .article-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    /* quote highlight */
+    .pull-quote {
+      border-left: 3px solid var(--gold);
+      padding: 18px 28px;
+      margin: 40px 0;
+      background: rgba(184,134,11,.06);
+      border-radius: 0 10px 10px 0;
+    }
+    .pull-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: 10px;
+      font-size: .8rem;
+      font-style: normal;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .article-wrap h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin: 44px 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(184,134,11,.3);
+    }
+    .article-wrap p {
+      font-size: .97rem;
+      line-height: 1.85;
+      color: #333;
+      margin-bottom: 18px;
+    }
+    .article-wrap p strong { color: var(--dark); }
+
+    /* timeline */
+    .timeline {
+      margin: 36px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .tl-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      position: relative;
+      padding-bottom: 28px;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: 39px;
+      top: 36px;
+      bottom: 0;
+      width: 2px;
+      background: rgba(184,134,11,.25);
+    }
+    .tl-item:last-child::before { display: none; }
+    .tl-year {
+      flex-shrink: 0;
+      width: 80px;
+      text-align: right;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      padding-top: 2px;
+    }
+    .tl-dot {
+      flex-shrink: 0;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--dark);
+      border: 2.5px solid var(--gold);
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+    }
+    .tl-content strong {
+      display: block;
+      font-size: .9rem;
+      color: var(--dark);
+      margin-bottom: 3px;
+    }
+    .tl-content span {
+      font-size: .83rem;
+      color: #666;
+      line-height: 1.55;
+    }
+
+    /* tags */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 30px 0;
+    }
+    .tag {
+      padding: 6px 16px;
+      border-radius: 50px;
+      border: 1px solid var(--gold);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(184,134,11,.07);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 28px 20px;
+      font-size: .82rem;
+      line-height: 1.9;
+    }
+    footer strong { color: var(--gold3); }
+    footer .footer-divider {
+      width: 40px; height: 1px;
+      background: var(--gold);
+      margin: 8px auto;
+    }
+
+    @media (max-width: 700px) {
+      .cover { grid-template-columns: 1fr; }
+      .cover-right { height: 260px; }
+      .cover-left { padding: 40px 24px; }
+      .cover-left::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <nav class="topbar">
+    <a href="index.html" class="btn-back" onclick="history.back(); return false;">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      Regresar
+    </a>
+    <span class="topbar-label">Portafolio · Cultura Digital 2</span>
+  </nav>
+
+  <!-- COVER DIFERENCIADA -->
+  <div class="cover">
+    <div class="cover-left">
+      <p class="cover-eyebrow">Unidad 1 · Introducción a la IA</p>
+      <h1 class="cover-title">Tim<br/><em>Berners-Lee</em></h1>
+      <div class="cover-divider"></div>
+      <p class="cover-subtitle">El científico británico que inventó la World Wide Web y transformó para siempre la forma en que la humanidad comparte información.</p>
+      <div class="cover-meta">
+        <div class="meta-item">
+          <span>Nacimiento</span>
+          <span>8 jun 1955</span>
+        </div>
+        <div class="meta-item">
+          <span>Nacionalidad</span>
+          <span>Británica</span>
+        </div>
+        <div class="meta-item">
+          <span>Campo</span>
+          <span>Informática</span>
+        </div>
+      </div>
+    </div>
+    <div class="cover-right">
+      <img src="data:image/png;base64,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" alt="Tim Berners-Lee"/>
+    </div>
+  </div>
+
+  <!-- ARTICLE -->
+  <article class="article-wrap">
+
+    <div class="pull-quote">
+      <p>"La web no es para mí, es para todos. Su poder radica en su universalidad."</p>
+      <cite>— Tim Berners-Lee</cite>
+    </div>
+
+    <h2>¿Quién es Tim Berners-Lee?</h2>
+    <p>
+      <strong>Sir Timothy John Berners-Lee</strong>, nacido el 8 de junio de 1955 en Londres, es un científico de la computación reconocido mundialmente como el inventor de la <strong>World Wide Web (WWW)</strong>. Su propuesta, presentada en 1989 mientras trabajaba en el CERN (Organización Europea para la Investigación Nuclear) en Ginebra, cambió radicalmente la comunicación global.
+    </p>
+    <p>
+      Hijo de matemáticos que trabajaron en la primera computadora comercial (el Ferranti Mark 1), Berners-Lee creció rodeado de tecnología y matemáticas. Estudió Física en el Queen's College de la Universidad de Oxford, donde también comenzó a experimentar con computadoras. Su curiosidad lo llevó a construir su primera computadora con un procesador M6800 y una televisión vieja.
+    </p>
+
+    <h2>La Invención de la Web</h2>
+    <p>
+      En 1989, Tim presentó al CERN un documento titulado <em>"Information Management: A Proposal"</em>. Su jefe, Mike Sendall, anotó en la portada: "Vago pero emocionante". Ese documento sería la semilla de la web tal como la conocemos.
+    </p>
+    <p>
+      Berners-Lee propuso un sistema de hipertexto distribuido que permitiría compartir información entre investigadores de distintos países sin perder rastro de los documentos. En 1990 creó tres tecnologías fundamentales que siguen siendo la base de la web hoy:
+    </p>
+    <div class="tag-row">
+      <span class="tag">HTML</span>
+      <span class="tag">URL / URI</span>
+      <span class="tag">HTTP</span>
+      <span class="tag">World Wide Web</span>
+      <span class="tag">Primer Navegador</span>
+    </div>
+    <p>
+      El <strong>6 de agosto de 1991</strong> publicó el primer sitio web de la historia en <em>info.cern.ch</em>, describiendo el proyecto de la web. Para entonces ya había creado el primer navegador y editor web, llamado también "WorldWideWeb" (posteriormente renombrado Nexus).
+    </p>
+
+    <h2>Cronología de su vida</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-year">1955</span>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>Nace en Londres</strong>
+          <span>Sus padres trabajaron en el Ferranti Mark 1, una de las primeras computadoras comerciales.</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">1976</span>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>Se gradúa en Oxford</strong>
+          <span>Obtiene su licenciatura en Física en el Queen's College.</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">1989</span>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>Propone la World Wide Web</strong>
+          <span>Presenta su propuesta de sistema de hipertexto en el CERN, Ginebra.</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">1991</span>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>Primer sitio web en línea</strong>
+          <span>info.cern.ch se convierte en la primera página web de la historia, el 6 de agosto.</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">1994</span>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>Funda el W3C</strong>
+          <span>Crea el World Wide Web Consortium para estandarizar y guiar el desarrollo de la web.</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2004</span>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>Es nombrado Sir</strong>
+          <span>La Reina Isabel II le otorga el título de Caballero del Imperio Británico por sus servicios al desarrollo global de internet.</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2016</span>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>Premio Turing</strong>
+          <span>Recibe el ACM A.M. Turing Award, considerado el "Nobel de la Computación".</span>
+        </div>
+      </div>
+    </div>
+
+    <h2>Legado e Impacto</h2>
+    <p>
+      A diferencia de muchos inventores, Berners-Lee decidió <strong>no patentar ni cobrar regalías</strong> por su invención. Donó la web al mundo de forma gratuita, una decisión que permitió que se expandiera a una velocidad sin precedentes y que hoy conecte a más de 5 mil millones de personas.
+    </p>
+    <p>
+      En 1994 fundó el <strong>World Wide Web Consortium (W3C)</strong>, organismo internacional que establece los estándares técnicos de la web. Ha sido un defensor constante de la <em>neutralidad de la red</em>, la privacidad digital y el acceso universal a la información.
+    </p>
+    <p>
+      En los Juegos Olímpicos de Londres 2012 apareció en la ceremonia de inauguración tuiteando desde el estadio: <em>"This is for everyone"</em> — un mensaje que resumió su visión de la web como un bien común de la humanidad.
+    </p>
+
+    <div class="pull-quote">
+      <p>"Intenté hacer de la web un espejo de la diversidad humana, no un lugar donde el poder se concentra en pocas manos."</p>
+      <cite>— Tim Berners-Lee, 2019</cite>
+    </div>
+
+    <h2>Relación con la Inteligencia Artificial</h2>
+    <p>
+      En años recientes, Berners-Lee ha explorado la intersección entre la web y la inteligencia artificial. Fundó <strong>Inrupt</strong>, una empresa basada en el proyecto <em>Solid</em>, que busca devolver el control de los datos personales a los usuarios mediante "pods" de datos descentralizados, rompiendo el monopolio de las grandes plataformas tecnológicas.
+    </p>
+    <p>
+      También ha expresado preocupaciones sobre el uso de la IA para manipular información en línea, y aboga por una IA que sirva al bien común y respete los derechos digitales de las personas.
+    </p>
+
+  </article>
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>CBTIS 144</strong>
+    <div class="footer-divider"></div>
+    <span>Especialidad · Inteligencia Artificial</span><br/>
+    <span>Ervin Imanol Ruiz Gómez</span><br/>
+    <span style="font-size:.72rem; opacity:.45;">Cultura Digital 2 &copy; 2025</span>
+  </footer>
+
+</body>
+</html>
